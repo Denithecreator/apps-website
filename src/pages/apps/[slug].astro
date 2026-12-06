@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { externalLinkProps, withBase } from "../../utils/paths";
+
+export async function getStaticPaths() {
+  const apps = await getCollection("apps");
+  return apps.map((app) => ({
+    params: { slug: app.id },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const { Content } = await render(app);
+const downloadHref = withBase(app.data.downloadUrl);
+---
+
+<BaseLayout title={`${app.data.name} — Apps`} description={app.data.tagline}>
+  <a class="back-link" href={withBase("/")}>&larr; All apps</a>
+
+  <article class="app-detail">
+    <header class="app-detail__header">
+      <div class="app-card__meta">
+        <span class="badge">{app.data.platform}</span>
+        <span>v{app.data.version}</span>
+      </div>
+      <h1>{app.data.name}</h1>
+      <p class="app-detail__summary">{app.data.tagline}</p>
+      <a
+        class="btn btn--primary"
+        href={downloadHref}
+        {...externalLinkProps(app.data.downloadUrl)}
+      >
+        {app.data.downloadLabel ?? "Download"}
+      </a>
+    </header>
+
+    <div class="app-detail__body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

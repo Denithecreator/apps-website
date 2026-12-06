@@ -1,0 +1,2 @@
+Sample App Two — placeholder download file.
+Replace downloadUrl in src/content/apps/sample-app-two.md with your actual release artifact or GitHub Release URL.
