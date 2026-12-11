@@ -308,6 +308,7 @@ body {
 .artboard-frame,
 .artboard-frame * {
   -webkit-touch-callout: none;
+  caret-color: transparent;
 }
 
 .artboard-frame::selection,
