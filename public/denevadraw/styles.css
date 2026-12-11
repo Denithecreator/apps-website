@@ -301,6 +301,21 @@ body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  -moz-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.artboard-frame,
+.artboard-frame * {
+  -webkit-touch-callout: none;
+}
+
+.artboard-frame::selection,
+.artboard-frame *::selection,
+.artboard-svg::selection,
+.artboard-svg *::selection {
+  background: transparent;
+  color: inherit;
 }
 
 .artboard-svg {
@@ -313,7 +328,9 @@ body {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -moz-user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .artboard-svg[data-active-tool="bucket"],
