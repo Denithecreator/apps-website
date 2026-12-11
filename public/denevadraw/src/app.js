@@ -431,7 +431,6 @@
       if (event.button === 0) {
         event.preventDefault();
         window.getSelection()?.removeAllRanges();
-        delete dom.svg.dataset.suppressSelection;
       }
     });
 
@@ -444,7 +443,10 @@
     document.addEventListener(
       "mousedown",
       (event) => {
-        if (!dom.svg.contains(event.target)) return;
+        if (!dom.svg.contains(event.target)) {
+          delete dom.svg.dataset.suppressSelection;
+          return;
+        }
         event.preventDefault();
         dom.svg.dataset.suppressSelection = "true";
         window.getSelection()?.removeAllRanges();
@@ -459,7 +461,6 @@
         window.getSelection()?.removeAllRanges();
         window.setTimeout(() => {
           window.getSelection()?.removeAllRanges();
-          delete dom.svg.dataset.suppressSelection;
         }, 100);
       },
       true,
