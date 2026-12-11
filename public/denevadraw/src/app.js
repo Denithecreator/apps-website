@@ -438,8 +438,32 @@
     document.addEventListener("selectionchange", () => {
       if (dom.svg.dataset.suppressSelection !== "true") return;
       const selection = window.getSelection();
-      if (selection && !selection.isCollapsed) selection.removeAllRanges();
+      if (selection && selection.rangeCount > 0) selection.removeAllRanges();
     });
+
+    document.addEventListener(
+      "mousedown",
+      (event) => {
+        if (!dom.svg.contains(event.target)) return;
+        event.preventDefault();
+        dom.svg.dataset.suppressSelection = "true";
+        window.getSelection()?.removeAllRanges();
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "mouseup",
+      (event) => {
+        if (!dom.svg.contains(event.target) && dom.svg.dataset.suppressSelection !== "true") return;
+        window.getSelection()?.removeAllRanges();
+        window.setTimeout(() => {
+          window.getSelection()?.removeAllRanges();
+          delete dom.svg.dataset.suppressSelection;
+        }, 100);
+      },
+      true,
+    );
 
     document.addEventListener("keydown", (event) => {
       if (event.target instanceof HTMLInputElement) return;
