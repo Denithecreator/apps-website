@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DenevaDraw</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./src/palette.js"></script>
+    <script defer src="./src/scene.js"></script>
+    <script defer src="./src/renderer.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="aero-backdrop" aria-hidden="true">
+      <div class="aero-orb aero-orb--one"></div>
+      <div class="aero-orb aero-orb--two"></div>
+      <div class="aero-orb aero-orb--three"></div>
+    </div>
+
+    <div class="studio-shell">
+      <header class="glass-pod top-pod">
+        <div class="brand">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1>DenevaDraw</h1>
+            <span class="brand-subtitle">Browser Vector Studio</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <span class="status-pill" id="status-readout">Tool: Brush</span>
+          <button type="button" class="aero-pill" id="undo-btn" disabled>
+            <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 14L4 9l5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Undo</span>
+          </button>
+          <button type="button" class="aero-pill aero-pill--mint" id="clear-btn" disabled>
+            <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Clear</span>
+          </button>
+          <button type="button" class="aero-pill" id="group-btn" disabled>
+            <span>Group</span>
+          </button>
+          <button type="button" class="aero-pill" id="ungroup-btn" disabled>
+            <span>Ungroup</span>
+          </button>
+          <button type="button" class="aero-pill" id="mirror-horizontal-btn" disabled>
+            <span>Mirror H</span>
+          </button>
+          <button type="button" class="aero-pill" id="mirror-vertical-btn" disabled>
+            <span>Mirror V</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace-stage">
+        <aside class="glass-pod tool-pod" aria-label="Drawing tools">
+          <h2 class="pod-heading">Tools</h2>
+          <div class="tool-list" role="radiogroup" aria-label="Select drawing tool">
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="select"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 3l12 8-6 2-3 6L5 3z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Select</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool is-active"
+              data-tool="brush"
+              aria-pressed="true"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.5 3.5a2.1 2.1 0 0 1 3 3L11 17l-4 1 1-4 10.5-10.5z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Brush</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="line"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line
+                  x1="5"
+                  y1="19"
+                  x2="19"
+                  y2="5"
+                  stroke="currentColor"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                />
+                <circle cx="5" cy="19" r="2" fill="currentColor" />
+                <circle cx="19" cy="5" r="2" fill="currentColor" />
+              </svg>
+              <span>Line</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="rect"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect
+                  x="4"
+                  y="6"
+                  width="16"
+                  height="12"
+                  rx="2.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+              </svg>
+              <span>Rectangle</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="circle"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+              </svg>
+              <span>Circle</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="bucket"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19 11l-7-7-8.5 8.5a2.1 2.1 0 0 0 0 3l4 4a2.1 2.1 0 0 0 3 0L19 11z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 16.5c0 1.7-1.1 3-2 3s-2-1.3-2-3c0-1.1 2-3.5 2-3.5s2 2.4 2 3.5z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Bucket</span>
+            </button>
+
+            <button
+              type="button"
+              class="aero-pill aero-pill--tool"
+              data-tool="eraser"
+              aria-pressed="false"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16.5 4.5l4 4a2 2 0 0 1 0 2.8L11.3 20.5H5.5l-2-2a2 2 0 0 1 0-2.8L13.7 4.5a2 2 0 0 1 2.8 0z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M9.5 8.5l6 6" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Eraser</span>
+            </button>
+          </div>
+        </aside>
+
+        <main class="artboard-wrap">
+          <div class="artboard-frame">
+            <svg
+              id="artboard"
+              class="artboard-svg"
+              viewBox="0 0 900 620"
+              role="img"
+              aria-label="DenevaDraw artboard"
+            ></svg>
+          </div>
+        </main>
+
+        <aside class="glass-pod palette-pod" aria-label="Colour and stroke settings">
+          <h2 class="pod-heading">RGB Colour</h2>
+
+          <div class="color-preview-row">
+            <span class="color-bubble" aria-hidden="true">
+              <span class="color-bubble-fill" id="color-preview"></span>
+            </span>
+            <code class="rgb-readout" id="rgb-readout">rgb(14, 165, 233) · 100%</code>
+          </div>
+
+          <div class="swatch-grid" id="swatch-grid" aria-label="Preset RGB swatches"></div>
+
+          <div class="rgb-sliders">
+            <label class="channel-row" for="slider-r">
+              <span class="channel-tag channel-tag--r">R</span>
+              <input id="slider-r" type="range" min="0" max="255" value="14" />
+              <input id="input-r" type="number" min="0" max="255" value="14" aria-label="Red channel" />
+            </label>
+
+            <label class="channel-row" for="slider-g">
+              <span class="channel-tag channel-tag--g">G</span>
+              <input id="slider-g" type="range" min="0" max="255" value="165" />
+              <input id="input-g" type="number" min="0" max="255" value="165" aria-label="Green channel" />
+            </label>
+
+            <label class="channel-row" for="slider-b">
+              <span class="channel-tag channel-tag--b">B</span>
+              <input id="slider-b" type="range" min="0" max="255" value="233" />
+              <input id="input-b" type="number" min="0" max="255" value="233" aria-label="Blue channel" />
+            </label>
+
+            <label class="channel-row" for="slider-a">
+              <span class="channel-tag channel-tag--a" title="Opacity percentage">A%</span>
+              <input id="slider-a" type="range" min="0" max="100" value="100" />
+              <input id="input-a" type="number" min="0" max="100" value="100" aria-label="Opacity percentage" />
+            </label>
+          </div>
+
+          <div class="stroke-controls">
+            <label class="size-row" for="stroke-width">
+              <span class="pod-sublabel">Stroke Size</span>
+              <span class="size-value" id="stroke-width-value">5 px</span>
+            </label>
+            <input id="stroke-width" type="range" min="1" max="32" value="5" />
+
+            <div class="fill-row">
+              <span class="pod-sublabel">Shape Style</span>
+              <button
+                type="button"
+                class="aero-pill aero-pill--compact"
+                id="fill-toggle"
+                aria-pressed="false"
+              >
+                <span class="fill-dot" aria-hidden="true"></span>
+                <span id="fill-toggle-label">Outline Only</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
