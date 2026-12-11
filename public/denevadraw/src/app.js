@@ -413,17 +413,30 @@
     dom.svg.addEventListener("dragstart", (event) => event.preventDefault());
     dom.svg.addEventListener("selectstart", (event) => event.preventDefault());
     dom.svg.addEventListener("mousedown", (event) => {
-      if (event.button === 0) event.preventDefault();
+      if (event.button === 0) {
+        event.preventDefault();
+        dom.svg.dataset.suppressSelection = "true";
+        window.getSelection()?.removeAllRanges();
+      }
     });
     dom.svg.addEventListener("mousemove", (event) => {
-      if (event.buttons === 1) event.preventDefault();
+      if (event.buttons === 1) {
+        event.preventDefault();
+        if (dom.svg.dataset.suppressSelection === "true") {
+          window.getSelection()?.removeAllRanges();
+        }
+      }
     });
     dom.svg.addEventListener("mouseup", (event) => {
-      if (event.button === 0) event.preventDefault();
+      if (event.button === 0) {
+        event.preventDefault();
+        window.getSelection()?.removeAllRanges();
+        delete dom.svg.dataset.suppressSelection;
+      }
     });
 
     document.addEventListener("selectionchange", () => {
-      if (!state.drawing && !state.moving) return;
+      if (dom.svg.dataset.suppressSelection !== "true") return;
       const selection = window.getSelection();
       if (selection && !selection.isCollapsed) selection.removeAllRanges();
     });
