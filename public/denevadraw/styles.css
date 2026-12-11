@@ -299,6 +299,8 @@ body {
   border: 2px solid rgba(255, 255, 255, 0.96);
   box-shadow: 0 20px 48px rgba(10, 74, 122, 0.22), 0 4px 14px rgba(10, 74, 122, 0.1);
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .artboard-svg {
@@ -310,6 +312,8 @@ body {
   cursor: crosshair;
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 .artboard-svg[data-active-tool="bucket"],

@@ -221,6 +221,7 @@
 
   function handlePointerDown(event) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
+    event.preventDefault();
     const point = clientToArtboardPoint(event.clientX, event.clientY);
 
     if (state.tool === "select") {
@@ -266,6 +267,7 @@
   }
 
   function handlePointerMove(event) {
+    if (state.moving || state.drawing) event.preventDefault();
     if (state.moving && state.moving.pointerId === event.pointerId) {
       const point = clientToArtboardPoint(event.clientX, event.clientY);
       const dx = point.x - state.moving.lastPoint.x;
@@ -408,6 +410,8 @@
     dom.svg.addEventListener("pointermove", handlePointerMove);
     dom.svg.addEventListener("pointerup", finishStroke);
     dom.svg.addEventListener("pointercancel", cancelStroke);
+    dom.svg.addEventListener("dragstart", (event) => event.preventDefault());
+    dom.svg.addEventListener("selectstart", (event) => event.preventDefault());
 
     document.addEventListener("keydown", (event) => {
       if (event.target instanceof HTMLInputElement) return;
